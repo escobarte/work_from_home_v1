@@ -3,25 +3,274 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-dark: #0a0a0a;
+  --bg-page: #121212;
+  --bg-light: #f5f5f5;
+  --text-primary: #ffffff;
+  --text-dark: #0a0a0a;
+  --text-muted: rgba(255,255,255,0.6);
+  --accent-orange: rgb(251, 152, 38);
+  --accent-lime: rgb(210, 255, 55);
+  --accent-blue: rgb(0, 153, 255);
+  --border-dark: rgba(255,255,255,0.1);
+  --border-light: rgba(0,0,0,0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), Inter, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Ticker / marquee */
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
 }
+.ticker-track:hover { animation-play-state: paused; }
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ accordion */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.faq-content.open {
+  max-height: 400px;
+}
+
+/* Hover underline */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* Stats section */
+.stat-number {
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* Section label */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* Project card hover */
+.project-card {
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.4s ease;
+}
+.project-card:hover { transform: translateY(-6px); }
+.project-card img {
+  transition: transform 0.6s ease;
+}
+.project-card:hover img { transform: scale(1.05); }
+
+/* Service item */
+.service-item {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.service-item:hover { background: rgba(255,255,255,0.03); }
+
+/* Button base */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-lime);
+  color: #0a0a0a;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 14px 24px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 14px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-dark:hover { background: #1a1a1a; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #0a0a0a;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 14px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #0a0a0a;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover { background: #0a0a0a; color: #fff; }
+
+/* Card base */
+.card-light {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+/* Testimonial card */
+.testimonial-card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 28px;
+}
+
+/* Pricing card */
+.pricing-card {
+  background: #1a1a1a;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 36px;
+}
+
+/* Team card */
+.team-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+/* Chart bar animation */
+.chart-bar {
+  background: var(--accent-lime);
+  border-radius: 4px 4px 0 0;
+  transition: height 1s ease;
+}
+
+/* Form inputs */
+.form-input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.form-input:focus { border-color: rgba(255,255,255,0.4); }
+.form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+/* Light section */
+.section-light {
+  background: #f5f5f5;
+  color: #0a0a0a;
+}
+
+/* Divider */
+.divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); }
+.divider-dark { border: none; border-top: 1px solid rgba(0,0,0,0.08); }
+
+/* Nav pill */
+.nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(0,0,0,0.7);
+  padding: 8px 16px;
+  border-radius: 50px;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+}
+.nav-link:hover { background: rgba(0,0,0,0.07); color: #0a0a0a; }
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  .mobile-hidden { display: none; }
+  .desktop-hidden { display: flex; }
+}
+@media (min-width: 769px) {
+  .mobile-hidden { display: flex; }
+  .desktop-hidden { display: none; }
+}
+
+/* Highlight tag */
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.02em;
+}
+
+/* Review stars */
+.star { color: rgb(251, 152, 38); font-size: 18px; }
