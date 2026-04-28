@@ -1,5 +1,6 @@
-# Steps to do 
+# Intial Setup
 
-1. Install Nodejs script 
+Nodejs Stack was succesfully installed. Then test with `npm run dev`.
+No issues, stack ready for Landing.
 
-
+## Use this branch for next Landing Tests.
