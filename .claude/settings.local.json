@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Path \"e:\\\\Day_28_april\\\\work_from_home_v1\\\\my-project\\\\public\" -Force)",
+      "PowerShell(Copy-Item \"e:\\\\Day_28_april\\\\work_from_home_v1\\\\reference2.jpeg.jpg\" \"e:\\\\Day_28_april\\\\work_from_home_v1\\\\my-project\\\\public\\\\bg.jpg\")",
+      "PowerShell($env:Path)",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\nodejs\" -ErrorAction SilentlyContinue | Select-Object -First 5; Get-ChildItem \"C:\\\\Program Files \\(x86\\)\\\\nodejs\" -ErrorAction SilentlyContinue | Select-Object -First 5; Get-ChildItem \"$env:APPDATA\\\\npm\" -ErrorAction SilentlyContinue | Select-Object -First 5)"
+    ]
+  }
+}
