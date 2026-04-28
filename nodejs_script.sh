@@ -40,4 +40,4 @@ echo "⏳ Устанавливаю framer-motion (база для анимаци
 npm install framer-motion
 
 echo "⏳ Инициализирую shadcn/ui (базовый конфиг)..."
-npx shadcn@latest init -d
+npx -y shadcn@latest init -d
